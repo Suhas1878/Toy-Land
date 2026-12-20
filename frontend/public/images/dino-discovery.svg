@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Dino Discovery toy figure</title>
+  <desc id="desc">A friendly green dinosaur toy with orange back plates and a soft studio shadow.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#eef2e7"/><stop offset="1" stop-color="#dbe5d5"/></linearGradient>
+    <linearGradient id="body" x2=".9" y2="1"><stop stop-color="#a4bd76"/><stop offset="1" stop-color="#62865a"/></linearGradient>
+    <linearGradient id="belly" x2="0" y2="1"><stop stop-color="#f2d99c"/><stop offset="1" stop-color="#d9b96f"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="604" cy="190" r="120" fill="#e2ead9"/>
+  <path d="M0 590c164-57 266 23 416-2 150-24 248-26 384 10v202H0z" fill="#cddbc7" opacity=".68"/>
+  <ellipse cx="413" cy="667" rx="224" ry="34" fill="#3a513740" filter="url(#shadow)"/>
+  <g stroke="#557450" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M461 371q122 34 181 111 38 51 12 89-25 33-76 4l-125-82" fill="url(#body)"/>
+    <path d="M306 432q-89 23-151-27-40-32-83-16 34 49 61 83 45 55 124 50l91-31" fill="url(#body)"/>
+    <path d="M283 478q-36 48-28 130l-17 44q-12 32 18 42h79q30-9 20-39l-1-79 49-34" fill="url(#body)"/>
+    <path d="M441 486q34 54 30 120l17 48q12 31-18 41h-80q-30-9-20-39l2-79-46-38" fill="url(#body)"/>
+    <path d="M258 407q-7-93 53-143 50-42 127-21 72 19 97 84l27 67q10 26-9 50-62 77-185 76-76 0-116-48-21-25 6-65z" fill="url(#body)"/>
+    <path d="M362 398q-1 79 32 118 36 41 100 21l10-48q-13-43-5-82l-40-36z" fill="url(#belly)" stroke="#b4945f"/>
+    <path d="M437 243q3-47 36-72 37-28 79-8 39 18 45 59l-3 41q-8 48-61 67l-54-9q-38-17-43-52z" fill="url(#body)"/>
+    <path d="M462 190q18-30 38-38l3 31m30-39q24 3 43 20l-22 19m-5 144q24 7 42-2" fill="#e39259" stroke="#a76445"/>
+    <path d="M273 347q21-33 42-69l29 45 34-55 28 56 36-47 24 62" fill="#e39259" stroke="#a76445"/>
+    <path d="M259 389q-27 12-27 41l9 29q8 20 30 18l32-15-7-61zM498 412q29 5 37 28l-2 33q-3 22-25 25l-33-9 1-63z" fill="#789d67"/>
+    <path d="M559 240q6-9 17-5 10 4 6 15-3 9-16 8-11-2-7-18z" fill="#f8f1d8" stroke="#486945" stroke-width="7"/>
+    <circle cx="574" cy="246" r="5" fill="#273d31" stroke="none"/>
+    <path d="M588 294q22 8 42-1" fill="none" stroke="#4d714c" stroke-width="7"/>
+    <path d="M294 469q19 13 40 4m152-6q17 10 35 4" fill="none" stroke="#d5e0c3" stroke-width="9"/>
+  </g>
+  <g fill="#d17b56"><path d="M170 183l9 18 20 3-14 14 3 20-18-10-18 10 4-20-15-14 21-3z"/><circle cx="634" cy="436" r="8"/><circle cx="187" cy="505" r="7"/></g>
+  <g fill="#708b6d"><circle cx="640" cy="310" r="8"/><circle cx="219" cy="290" r="6"/></g>
+</svg>

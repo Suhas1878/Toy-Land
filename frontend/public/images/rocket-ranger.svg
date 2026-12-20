@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Rocket Ranger toy figure</title>
+  <desc id="desc">A cream and orange toy astronaut on a warm studio background.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f7f2e9"/><stop offset="1" stop-color="#e9e0d1"/></linearGradient>
+    <linearGradient id="visor" x2="1" y2="1"><stop stop-color="#324d58"/><stop offset="1" stop-color="#182d39"/></linearGradient>
+    <linearGradient id="suit" x2="1" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#d9d9cc"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="17"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="620" cy="158" r="102" fill="#f0e4d1"/>
+  <path d="M0 601c170-40 284 32 430-3s226-42 370 6v196H0z" fill="#e3daca" opacity=".6"/>
+  <ellipse cx="402" cy="680" rx="182" ry="32" fill="#514b4140" filter="url(#shadow)"/>
+  <g stroke="#65716d" stroke-width="10" stroke-linejoin="round">
+    <path d="M286 418q-55 13-77 80l-32 102q-8 31 18 43 28 12 43-18l51-88 26-45" fill="url(#suit)"/>
+    <path d="M505 420q57 7 77 70l37 99q10 30-15 45-27 15-44-14l-54-84-30-43" fill="url(#suit)"/>
+    <path d="M319 492q-9 65 0 110l-8 81q-3 31 30 36l55 3 9-88 16-73 20 75 9 83 58-2q31-4 27-36l-10-85q8-65-2-107z" fill="url(#suit)"/>
+    <path d="M327 673l-19 52q-8 24 17 32h72l3-35-4-36m101-11 20 50q8 24-18 32h-74l-3-35 4-36" fill="#f4f0e5"/>
+    <path d="M287 407q-15-29-12-72l10-106q7-66 61-92 49-24 103-7 57 18 68 77l13 130q3 45-22 74l-33 28q-74 34-153-2z" fill="url(#suit)"/>
+    <path d="M319 180q63-45 127-3 43 29 43 91l-2 49q-4 47-47 60-60 18-111-8-36-19-37-59l1-50q2-52 26-80z" fill="url(#visor)" stroke="#f8f5ec" stroke-width="14"/>
+    <path d="M348 212q29-17 61-9" fill="none" stroke="#a8d0d2" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+    <path d="M269 364q-23 10-24 40l4 36q4 24 27 29l35-5 7-87zM526 361q24 8 28 37l-2 41q-3 23-26 30l-35-5-8-86z" fill="#e88059"/>
+    <path d="M349 368l53 13 50-15 15 69-62 21-72-21z" fill="#e98059"/>
+    <rect x="366" y="395" width="68" height="39" rx="9" fill="#f6c978"/>
+    <path d="M306 349l-26 8m241-12 28 5" stroke="#79847d" stroke-width="8" stroke-linecap="round"/>
+    <path d="M283 262h20m-20 20h20m213-20h20m-20 20h20" stroke="#eef2ec" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g fill="#d17a58"><path d="M159 210l10 20 22 3-16 15 4 22-20-11-20 11 4-22-16-15 22-3z"/><circle cx="618" cy="346" r="9"/><circle cx="161" cy="454" r="7"/></g>
+  <g fill="#70877a"><circle cx="618" cy="490" r="7"/><circle cx="215" cy="330" r="6"/></g>
+</svg>

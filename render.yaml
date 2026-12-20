@@ -1,0 +1,29 @@
+databases:
+  - name: toyland-db
+    databaseName: toyland
+    user: toyland
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: toyland-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate
+    startCommand: gunicorn toyland.wsgi:application
+    healthCheckPath: /api/products/
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: toyland-db
+          property: connectionString
+      - key: ALLOWED_HOSTS
+        value: toyland-api.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://toy-land.vercel.app,http://localhost:3000
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://toy-land.vercel.app
