@@ -1,7 +1,23 @@
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
+from django.test import TestCase
 from django.test import override_settings
 from rest_framework.test import APITestCase
 from .models import Product,OrderItem
+
+class SeedProductsCommandTests(TestCase):
+    def test_catalog_only_seed_is_safe_and_repeatable(self):
+        call_command('seed_products', catalog_only=True)
+        call_command('seed_products', catalog_only=True)
+
+        U=get_user_model()
+        seller=U.objects.get(username='toyland-catalog')
+        self.assertGreater(Product.objects.count(),0)
+        self.assertFalse(seller.has_usable_password())
+        self.assertFalse(seller.is_staff)
+        self.assertFalse(seller.is_superuser)
+        self.assertFalse(U.objects.filter(username__in=['Priya','Arjun']).exists())
+
 
 class ToyLandAcceptanceTests(APITestCase):
     def setUp(self):

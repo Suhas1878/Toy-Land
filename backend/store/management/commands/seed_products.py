@@ -22,10 +22,22 @@ def rupee_price(p):
 
 class Command(BaseCommand):
     help='Create repeatable ToyLand demo data'
-    def add_arguments(self,p): p.add_argument('--with-orders',action='store_true')
+    def add_arguments(self,p):
+        options=p.add_mutually_exclusive_group()
+        options.add_argument('--with-orders',action='store_true')
+        options.add_argument('--catalog-only',action='store_true',help='Seed products without demo login accounts')
     def handle(self,*args,**opts):
-        U=get_user_model(); seller,_=U.objects.get_or_create(username='Priya',defaults={'first_name':'Priya','email':'priya@toyland.local','is_staff':True}); seller.set_password('secret123'); seller.save()
-        customer,_=U.objects.get_or_create(username='Arjun',defaults={'first_name':'Arjun','email':'arjun@toyland.local'}); customer.set_password('secret123'); customer.save()
+        U=get_user_model()
+        if opts['catalog_only']:
+            seller,_=U.objects.get_or_create(username='toyland-catalog',defaults={'first_name':'ToyLand'})
+            seller.set_unusable_password()
+            seller.is_staff=False
+            seller.is_superuser=False
+            seller.save(update_fields=['password','is_staff','is_superuser'])
+            customer=None
+        else:
+            seller,_=U.objects.get_or_create(username='Priya',defaults={'first_name':'Priya','email':'priya@toyland.local','is_staff':True}); seller.set_password('secret123'); seller.save()
+            customer,_=U.objects.get_or_create(username='Arjun',defaults={'first_name':'Arjun','email':'arjun@toyland.local'}); customer.set_password('secret123'); customer.save()
         cats=['Action Figures','Board Games & Puzzles','Building Sets','Soft Toys']; brands=['PlayForge','WonderWorks','Little Orbit','BrightBox','ToyLand Studio']; created=[]
         names={
             'Action Figures':['Rocket Ranger Figure','Dino Discovery Figure','Star Pilot Action Figure','Jungle Rescue Ranger','Robot Guardian Figure','Ocean Defender Hero','Space Explorer Figure','Trailblazer Ranger','Fire Rescue Hero','Pirate Cove Captain','Arctic Expedition Figure','Mini Monster Hero'],
@@ -86,4 +98,7 @@ class Command(BaseCommand):
         if opts['with_orders'] and not Order.objects.exists():
             for day in range(6):
                 p=created[day+10]; o=Order.objects.create(user=customer,payment_method='COD',payment_status='PAID' if day%2 else 'PENDING',gift_wrap='WRAPPED' if day%2 else 'NONE',address_snapshot={'recipient':'Arjun','line1':'12 Toy Street','city':'Bengaluru','postal_code':'560001'},subtotal=p.price,total=p.price,status='placed',created_at=timezone.now()-timedelta(days=day)); OrderItem.objects.create(order=o,product=p,seller=seller,product_title=p.title,product_brand=p.brand,product_age_group=p.age_group,product_image=p.image_url,unit_price=p.price,quantity=1)
-        self.stdout.write(self.style.SUCCESS(f'Seeded {len(created)} products, Priya and Arjun (password: secret123).'))
+        if opts['catalog_only']:
+            self.stdout.write(self.style.SUCCESS(f'Seeded {len(created)} catalog products.'))
+        else:
+            self.stdout.write(self.style.SUCCESS(f'Seeded {len(created)} products, Priya and Arjun (password: secret123).'))
