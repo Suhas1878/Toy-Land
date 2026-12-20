@@ -24,6 +24,6 @@ services:
       - key: ALLOWED_HOSTS
         value: toyland-api.onrender.com
       - key: CORS_ALLOWED_ORIGINS
-        value: https://toy-land.vercel.app,http://localhost:3000
+        value: https://toy-land-ten.vercel.app,http://localhost:3000
       - key: CSRF_TRUSTED_ORIGINS
-        value: https://toy-land.vercel.app
+        value: https://toy-land-ten.vercel.app
