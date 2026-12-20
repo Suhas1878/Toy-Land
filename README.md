@@ -34,7 +34,7 @@ The seed command is repeatable. `--with-orders` adds six sample orders once. The
 
 The frontend is a Vercel static site (`frontend/`); the Django API is configured as a free Render web service in `render.yaml`.
 
-1. Import this GitHub repository into Vercel and set its **Root Directory** to `frontend`. Set the `VITE_API_BASE_URL` environment variable to the Render API URL (for example, `https://toyland-api.onrender.com`), then deploy.
+1. Import this GitHub repository into Vercel and set its **Root Directory** to `frontend`. Set the `VITE_API_BASE_URL` environment variable to the Render API URL (for example, `https://toyland-api-y1t4.onrender.com`), then deploy.
 2. In Render, create a new Blueprint from this repository and apply `render.yaml`. The API uses SQLite on the free service, so database data is ephemeral and may be lost when the service restarts or redeploys.
 3. If your Vercel production URL differs from `https://toy-land-ten.vercel.app`, update `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS` on the Render API to that exact origin, then redeploy the API.
 4. Create an initial seller/customer account or run `python manage.py seed_products` in the Render service shell to load demo products and demo accounts. The seed command resets the demo account passwords; do not use those accounts or passwords for real users.
